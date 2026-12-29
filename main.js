@@ -1,7 +1,7 @@
 /* ============================================
    FILE TYPE : JS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 77
+   VERSION   : 83
 ============================================ */
 /* =============================================
    DREAM ON! – main.js
@@ -23,13 +23,16 @@
   const { site, event, about, teams, timetable } = data;
 
   /* ---------- ページタイトル ---------- */
-  document.title = `${site.title} Vol.${event.vol} – ${site.subtitle}`;
+  const phase = data.phase || '2';
+  const cancelled = phase === '6';
+  document.title = `${site.title} Vol.${event.vol} – ${cancelled ? data.phase_text[phase].headline : site.subtitle}`;
 
   /* ============================================================
      NAV
   ============================================================ */
   const navList = document.getElementById('nav-list');
   data.nav.forEach(item => {
+    if (cancelled && item.href !== '#video') return;
     const li = document.createElement('li');
     li.innerHTML = `<a href="${item.href}">${item.label}</a>`;
     navList.appendChild(li);
@@ -53,6 +56,27 @@
     });
   });
 
+  document.getElementById('about-video-iframe').src = event.youtube_embed;
+  if (cancelled) {
+    const notice = data.phase_text[phase];
+    const top = document.getElementById('top');
+    const image = document.createElement('img');
+    image.alt = notice.alt;
+    image.width = 1280;
+    image.height = 720;
+    image.src = notice.image;
+    const heading = document.createElement('h1');
+    heading.appendChild(image);
+    top.className = 'cancellation';
+    top.replaceChildren(heading);
+    for (const id of ['about', 'teams', 'timetable', 'entry', 'qa']) {
+      document.getElementById(id).remove();
+    }
+  } else {
+    renderEvent();
+  }
+
+  function renderEvent() {
   /* ============================================================
      HERO SLIDER
   ============================================================ */
@@ -126,7 +150,6 @@
   /* ============================================================
      PHASE（エントリー状態の切り替え）
   ============================================================ */
-  const phase = data.phase || '2';
   const pt = (data.phase_text && data.phase_text[phase]) || { headline: '', note: '' };
 
   // フェーズ0（公開前・次回未定）では開催日・会場は非表示
@@ -221,7 +244,6 @@
   }
 
   document.getElementById('about-lead').innerHTML = about.lead.replace(/\n/g, '<br>');
-  document.getElementById('about-video-iframe').src = event.youtube_embed;
 
   // U-18 アカデミーブロック（出演チーム一覧セクション内）
   if (data.u18) {
@@ -458,6 +480,8 @@
     qaCategoriesEl.appendChild(catDiv);
   });
 
+  }
+
   /* ============================================================
      FOOTER SOCIAL
   ============================================================ */
@@ -526,5 +550,5 @@
 /* ============================================
    FILE TYPE : JS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 77
+   VERSION   : 83
 ============================================ */

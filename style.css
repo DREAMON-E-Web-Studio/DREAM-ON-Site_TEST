@@ -1,7 +1,7 @@
 /* ============================================
    FILE TYPE : CSS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 77
+   VERSION   : 83
 ============================================ */
 /* =============================================
    ============================================= */
@@ -92,6 +92,11 @@ ul { list-style: none; }
 .global-nav ul li a:hover { color: var(--accent); }
 
 /* ---------- Hero ---------- */
+.cancellation { padding-top: 60px; background: #111; }
+.cancellation img {
+  display: block; width: 100%; max-width: 1280px; height: auto;
+  max-height: calc(100svh - 60px); object-fit: contain; margin: auto;
+}
 .hero {
   position: relative; width: 100%; min-height: 100svh;
   overflow: hidden; display: flex; flex-direction: column;
@@ -305,7 +310,7 @@ ul { list-style: none; }
 /* ============================================
    FILE TYPE : CSS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 71
+   VERSION   : 83
 ============================================ */
 
 /* ---------- U-18 アカデミーブロック ---------- */

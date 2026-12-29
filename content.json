@@ -2,7 +2,7 @@
   "_meta": {
     "file_type": "JSON",
     "site": "DREAM ON! (ドリオン)",
-    "version": "82"
+    "version": "83"
   },
   "site": {
     "title": "DREAM ON!",
@@ -254,9 +254,14 @@
     "images/hero6.jpeg",
     "images/hero7.jpeg"
   ],
-  "phase": "2",
+  "phase": "6",
   "entry_open_date": "2026-11-13T19:00:00+09:00",
   "phase_text": {
+    "6": {
+      "headline": "開催中止のお知らせ",
+      "image": "images/vol32-cancelled.jpg",
+      "alt": "【大切なお知らせ】1/30「DREAM ON! vol.32」は主催・会場の都合により中止となりました。楽しみにしてくださっていた皆様、本当に申し訳ございません。次回開催は改めてHP・SNSでご案内いたします。"
+    },
     "0": {
       "headline": "COMING SOON",
       "note": "",
