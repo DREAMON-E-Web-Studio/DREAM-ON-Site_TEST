@@ -1,7 +1,7 @@
 /* ============================================
    FILE TYPE : JS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 83
+   VERSION   : 85
 ============================================ */
 /* =============================================
    DREAM ON! – main.js
@@ -32,7 +32,6 @@
   ============================================================ */
   const navList = document.getElementById('nav-list');
   data.nav.forEach(item => {
-    if (cancelled && item.href !== '#video') return;
     const li = document.createElement('li');
     li.innerHTML = `<a href="${item.href}">${item.label}</a>`;
     navList.appendChild(li);
@@ -57,26 +56,6 @@
   });
 
   document.getElementById('about-video-iframe').src = event.youtube_embed;
-  if (cancelled) {
-    const notice = data.phase_text[phase];
-    const top = document.getElementById('top');
-    const image = document.createElement('img');
-    image.alt = notice.alt;
-    image.width = 1280;
-    image.height = 720;
-    image.src = notice.image;
-    const heading = document.createElement('h1');
-    heading.appendChild(image);
-    top.className = 'cancellation';
-    top.replaceChildren(heading);
-    for (const id of ['about', 'teams', 'timetable', 'entry', 'qa']) {
-      document.getElementById(id).remove();
-    }
-  } else {
-    renderEvent();
-  }
-
-  function renderEvent() {
   /* ============================================================
      HERO SLIDER
   ============================================================ */
@@ -154,7 +133,16 @@
 
   // フェーズ0（公開前・次回未定）では開催日・会場は非表示
   const eventTimes = event.open_start || `${event.open} / ${event.start}`;
-  document.getElementById('hero-info').innerHTML = (phase === '0') ? '' : `
+  const info = document.getElementById('hero-info');
+  if (cancelled) {
+    const notice = document.createElement('img');
+    notice.src = pt.image;
+    notice.alt = pt.alt;
+    notice.width = 1280;
+    notice.height = 720;
+    info.appendChild(notice);
+    document.getElementById('top').classList.add('cancelled');
+  } else if (phase !== '0') info.innerHTML = `
     <div class="event-date">${event.date}</div>
     <div class="event-venue"><span class="event-info-item">会場：${event.venue}</span><span class="event-info-item">${eventTimes}</span></div>
   `;
@@ -187,12 +175,12 @@
   }
 
   // 見出し（カウントダウンの後に統一。フェーズ0/1はカウントダウンの上に配置済み）
-  if (phase !== '1' && phase !== '0') {
+  if (!cancelled && phase !== '1' && phase !== '0') {
     phaseHTML += `<div class="phase-headline phase-${phase}">${pt.headline}</div>`;
   }
 
-  phaseHTML += `<div class="phase-note${phase === '1' ? ' phase-note--entry-opening' : ''}">${pt.note}</div>`;
-  phaseEl.innerHTML = phaseHTML;
+  if (!cancelled) phaseHTML += `<div class="phase-note${phase === '1' ? ' phase-note--entry-opening' : ''}">${pt.note}</div>`;
+  if (!cancelled) phaseEl.innerHTML = phaseHTML;
 
   // ボタンの出し分け
   let ctaHTML = '';
@@ -203,8 +191,8 @@
   } else if (phase === '4') {
     ctaHTML = `
       <a href="#teams" class="btn btn-primary">出演チームを見る</a>`;
-  } else if (phase === '3') {
-    // フェーズ3：CTAなし
+  } else if (phase === '3' || cancelled) {
+    // フェーズ3・6：CTAなし
     ctaHTML = '';
   } else {
     ctaHTML = `
@@ -257,13 +245,15 @@
   /* ============================================================
      TIMETABLE
   ============================================================ */
-  document.getElementById('timetable-header').innerHTML = `
+  document.getElementById('timetable-header').innerHTML = cancelled ? '' : `
     <div class="tt-date">${event.date}</div>
     <div class="tt-venue"><span class="event-info-item">会場：${event.venue}</span><span class="event-info-item">${eventTimes}</span></div>
   `;
 
   const ttList = document.getElementById('timetable-list');
-  if (!timetable || timetable.length === 0) {
+  if (cancelled) {
+    ttList.textContent = pt.message;
+  } else if (!timetable || timetable.length === 0) {
     ttList.innerHTML = `
       <div class="coming-soon-box reveal">
         <div class="coming-soon-text">COMING SOON</div>
@@ -403,8 +393,8 @@
       update(); setInterval(update, 1000);
     }
 
-  } else if (phase === '3') {
-    // フェーズ3：ENTRYセクション自体を非表示
+  } else if (phase === '3' || cancelled) {
+    // フェーズ3・6：ENTRYセクション自体を非表示
     const entrySection = document.getElementById('entry');
     if (entrySection) entrySection.style.display = 'none';
     // NAVのENTRYリンクも非表示
@@ -480,8 +470,6 @@
     qaCategoriesEl.appendChild(catDiv);
   });
 
-  }
-
   /* ============================================================
      FOOTER SOCIAL
   ============================================================ */
@@ -550,5 +538,5 @@
 /* ============================================
    FILE TYPE : JS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 83
+   VERSION   : 85
 ============================================ */
