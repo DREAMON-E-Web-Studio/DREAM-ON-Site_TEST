@@ -2,7 +2,7 @@
   "_meta": {
     "file_type": "JSON",
     "site": "DREAM ON! (ドリオン)",
-    "version": "87"
+    "version": "88"
   },
   "site": {
     "title": "DREAM ON!",
@@ -254,7 +254,7 @@
     "images/hero6.jpeg",
     "images/hero7.jpeg"
   ],
-  "phase": "6",
+  "phase": "0",
   "entry_open_date": "2026-11-13T19:00:00+09:00",
   "phase_text": {
     "6": {

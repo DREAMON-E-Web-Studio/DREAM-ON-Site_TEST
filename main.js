@@ -1,7 +1,7 @@
 /* ============================================
    FILE TYPE : JS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 87
+   VERSION   : 88
 ============================================ */
 /* =============================================
    DREAM ON! – main.js
@@ -25,7 +25,10 @@
   /* ---------- ページタイトル ---------- */
   const phase = data.phase || '2';
   const cancelled = phase === '6';
-  document.title = `${site.title} Vol.${event.vol} – ${cancelled ? data.phase_text[phase].headline : site.subtitle}`;
+  const comingSoon = phase === '0';
+  document.title = comingSoon
+    ? `${site.title} – ${site.subtitle}`
+    : `${site.title} Vol.${event.vol} – ${cancelled ? data.phase_text[phase].headline : site.subtitle}`;
 
   /* ============================================================
      NAV
@@ -124,8 +127,12 @@
   });
 
   /* ---- ヒーロー イベント情報 ---- */
-  document.getElementById('hero-vol-badge').textContent =
-    cancelled ? `Vol.${event.vol}` : `Vol.${event.vol} — ${event.anniversary}`;
+  const badge = document.getElementById('hero-vol-badge');
+  if (comingSoon) {
+    badge.remove();
+  } else {
+    badge.textContent = cancelled ? `Vol.${event.vol}` : `Vol.${event.vol} — ${event.anniversary}`;
+  }
 
   /* ============================================================
      PHASE（エントリー状態の切り替え）
@@ -192,6 +199,8 @@
   } else if (phase === '4') {
     ctaHTML = `
       <a href="#teams" class="btn btn-primary">出演チームを見る</a>`;
+  } else if (comingSoon) {
+    ctaHTML = `<a href="#about" class="btn btn-outline">詳しく見る</a>`;
   } else if (phase === '3' || cancelled) {
     // フェーズ3・6：CTAなし
     ctaHTML = '';
@@ -539,5 +548,5 @@
 /* ============================================
    FILE TYPE : JS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 87
+   VERSION   : 88
 ============================================ */
