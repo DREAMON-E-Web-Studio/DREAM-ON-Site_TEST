@@ -1,7 +1,7 @@
 /* ============================================
    FILE TYPE : JS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 85
+   VERSION   : 86
 ============================================ */
 /* =============================================
    DREAM ON! – main.js
@@ -32,6 +32,7 @@
   ============================================================ */
   const navList = document.getElementById('nav-list');
   data.nav.forEach(item => {
+    if (cancelled && item.href === '#timetable') return;
     const li = document.createElement('li');
     li.innerHTML = `<a href="${item.href}">${item.label}</a>`;
     navList.appendChild(li);
@@ -252,7 +253,7 @@
 
   const ttList = document.getElementById('timetable-list');
   if (cancelled) {
-    ttList.textContent = pt.message;
+    document.getElementById('timetable').remove();
   } else if (!timetable || timetable.length === 0) {
     ttList.innerHTML = `
       <div class="coming-soon-box reveal">
@@ -538,5 +539,5 @@
 /* ============================================
    FILE TYPE : JS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 85
+   VERSION   : 86
 ============================================ */

@@ -2,7 +2,7 @@
   "_meta": {
     "file_type": "JSON",
     "site": "DREAM ON! (ドリオン)",
-    "version": "85"
+    "version": "86"
   },
   "site": {
     "title": "DREAM ON!",
@@ -259,7 +259,6 @@
   "phase_text": {
     "6": {
       "headline": "開催中止のお知らせ",
-      "message": "1/30「DREAM ON! vol.32」は主催・会場の都合により中止となりました。",
       "image": "images/vol32-cancelled.jpg",
       "alt": "【大切なお知らせ】1/30「DREAM ON! vol.32」は主催・会場の都合により中止となりました。楽しみにしてくださっていた皆様、本当に申し訳ございません。次回開催は改めてHP・SNSでご案内いたします。"
     },
