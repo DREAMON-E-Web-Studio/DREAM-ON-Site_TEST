@@ -1,7 +1,7 @@
 /* ============================================
    FILE TYPE : JS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 86
+   VERSION   : 87
 ============================================ */
 /* =============================================
    DREAM ON! – main.js
@@ -125,7 +125,7 @@
 
   /* ---- ヒーロー イベント情報 ---- */
   document.getElementById('hero-vol-badge').textContent =
-    `Vol.${event.vol} — ${event.anniversary}`;
+    cancelled ? `Vol.${event.vol}` : `Vol.${event.vol} — ${event.anniversary}`;
 
   /* ============================================================
      PHASE（エントリー状態の切り替え）
@@ -539,5 +539,5 @@
 /* ============================================
    FILE TYPE : JS
    SITE      : DREAM ON! (ドリオン)
-   VERSION   : 86
+   VERSION   : 87
 ============================================ */
